@@ -359,7 +359,7 @@ namespace Lab5
                 {
                     sum2 += array[i][j];
                 }
-                if (sum2/ array[i].Length >= sred)
+                if (sum2/ array[i].Length > sred)
                 {
                     kk++;
                 }
@@ -373,7 +373,7 @@ namespace Lab5
                 {
                     sum2 += array[i][j];
                 }
-                if (sum2 / array[i].Length >= sred)
+                if (sum2 / array[i].Length > sred)
                 {
                     answer[kk] = array[i];
                     kk++;
