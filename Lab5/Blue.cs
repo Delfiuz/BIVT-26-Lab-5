@@ -281,7 +281,8 @@ namespace Lab5
         {
             int maxx = -999;
             int a = 0;
-            if (matrix.GetLength(0) = matrix.GetLength(1))
+            int b = matrix.GetLength(0);
+            if (b = matrix.GetLength(1))
             {
                 for (int i = 0; i < matrix.GetLength(0); i++)
                 {
