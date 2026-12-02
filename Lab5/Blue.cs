@@ -152,7 +152,7 @@ namespace Lab5
                 {
                     int z = (i + j);
                     int k = z % 2;
-                    if ((k == 1)
+                    if (k == 1)
                     {
                         answer[i*matrix.GetLength(1)+j] = matrix[i, j];
                     }
