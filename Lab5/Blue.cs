@@ -81,7 +81,7 @@ namespace Lab5
 
         public void Task3(int[,] matrix)
         {
-            for (int i = 0; i < matrix.GetLength(1)-1; i++)
+            for (int i = 0; i < matrix.GetLength(1); i++)
             {
                 int max = -999;
                 int a = 0;
@@ -102,7 +102,7 @@ namespace Lab5
                     }
                     matrix[j, i] = matrix[j + plusj, i];
                 }
-                matrix[matrix.GetLength(0), i] = max;
+                matrix[matrix.GetLength(0)-1, i] = max;
             }
         }
 
@@ -111,7 +111,7 @@ namespace Lab5
         public int[,] Task4(int[,] matrix)
         {
             int[,] answer = new int[matrix.GetLength(0)+1, matrix.GetLength(1)];
-            for (int i = 0; i < matrix.GetLength(0)-1; i++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 int max = -999;
                 for (int j = 0; j < matrix.GetLength(1)-1; j++)
@@ -121,7 +121,7 @@ namespace Lab5
                         max = matrix[j, i];
                     }
                 }
-                answer[i, matrix.GetLength(1)] = max;
+                answer[i, matrix.GetLength(1)-1] = max;
 
             }
             for (int i = 0; i < matrix.GetLength(0); i++)
@@ -145,12 +145,14 @@ namespace Lab5
         {
             int a = matrix.GetLength(0);
             int b = matrix.GetLength(1);
-            int[] answer = new int[(a*b+1)/2];
+            int[] answer = new int[(a*b+1)/2-1];
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    if ((i+j)%2 == 1)
+                    int z = (i + j);
+                    int k = z % 2;
+                    if ((k == 1)
                     {
                         answer[i*matrix.GetLength(1)+j] = matrix[i, j];
                     }
@@ -216,11 +218,11 @@ namespace Lab5
 
         public void Task8(int[,] matrix)
         {
-            for (int i = 0; i < matrix.GetLength(1); i++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 int maxx = -999;
                 int a = 0;
-                for (int j = 0; j < matrix.GetLength(0); j++)
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     if (matrix[i,j] > maxx)
                     {
@@ -302,8 +304,8 @@ namespace Lab5
 
         public void Task11(int[,] matrix)
         {
-            int[] A = [matrix.GetLength(0)];
-            int[] B = [matrix.GetLength(1)];
+            int[] A = new int [matrix.GetLength(0)];
+            int[] B = new int [matrix.GetLength(1)];
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 int summ = 0;
